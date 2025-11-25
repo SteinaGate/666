@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>等雨停工作台 | Digital Atelier</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+              serif: ['Playfair Display', 'Georgia', 'Cambria', 'Times New Roman', 'serif'],
+              mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+            },
+            colors: {
+              'petrichor-dark': '#0B0F19',
+              'petrichor-light': '#F8F9FB',
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&display=swap');
+      
+      body {
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+        transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      /* Dark Mode: Deep Holographic Space */
+      body.dark-mode {
+        background-color: #050505;
+        color: #E2E8F0;
+      }
+      body.dark-mode .artistic-bg {
+        background: 
+          radial-gradient(circle at 15% 50%, rgba(76, 29, 149, 0.15), transparent 25%),
+          radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.1), transparent 25%),
+          linear-gradient(180deg, #050505 0%, #0F172A 100%);
+      }
+
+      /* Light Mode: Morning Mist */
+      body.light-mode {
+        background-color: #FAFAFA;
+        color: #1E293B;
+      }
+      body.light-mode .artistic-bg {
+        background: 
+          radial-gradient(circle at 0% 0%, rgba(224, 231, 255, 0.6), transparent 40%),
+          radial-gradient(circle at 100% 100%, rgba(243, 232, 255, 0.6), transparent 40%),
+          #FAFAFA;
+      }
+
+      .artistic-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: -1;
+      }
+
+      .artistic-bg::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      /* Premium Glassmorphism */
+      .glass-panel {
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+      }
+      
+      body.dark-mode .glass-panel {
+        background: rgba(20, 20, 20, 0.4);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      }
+
+      body.light-mode .glass-panel {
+        background: rgba(255, 255, 255, 0.7);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.05);
+      }
+
+      /* Text Gradients */
+      .text-gradient {
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        background-image: linear-gradient(135deg, #FFF 0%, #94A3B8 100%);
+      }
+      body.light-mode .text-gradient {
+        background-image: linear-gradient(135deg, #1E293B 0%, #64748B 100%);
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "vite": "https://aistudiocdn.com/vite@^7.2.4",
+    "@vitejs/plugin-react": "https://aistudiocdn.com/@vitejs/plugin-react@^5.1.1"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="dark-mode">
+    <div class="artistic-bg"></div>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
